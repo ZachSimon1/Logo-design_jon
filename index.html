@@ -1,0 +1,659 @@
+‏<!doctype html>
+
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- Basic security hints for static hosting -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self' https://wa.me; frame-ancestors 'none'; upgrade-insecure-requests">
+  <meta name="description" content="יונתן סיימון – מעצב לוגואים. מקצועיות, יצירתיות ואלגנטיות. פורטפוליו, לקוחות ממליצים ותהליך עבודה שקוף." />
+  <title>יונתן סיימון — מעצב לוגואים</title>
+  <link rel="icon" href="images/1.png" />
+  <style>
+    /* =====================
+       Design System (CSS Vars)
+       ===================== */
+    :root {
+      /* Brand Palette */
+      --brand-primary: #0A2540; /* dark blue */
+      --brand-secondary: #FF6F3C; /* modern orange */
+      --brand-accent: #8E7CC3; /* soft purple */
+      --bg: #F4F4F4; /* light neutral */
+      --text: #0A2540; /* default text uses primary for good contrast */
+      --muted: #4b5563; /* slate-ish */
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --focus: #8E7CC3;/* Typography scale */
+  --fs-900: clamp(2rem, 1.4rem + 2.2vw, 3rem);
+  --fs-800: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem);
+  --fs-700: clamp(1.25rem, 1rem + 0.9vw, 1.75rem);
+  --fs-600: 1.125rem;
+  --fs-500: 1rem;
+  --fs-400: 0.9375rem;
+
+  /* Layout */
+  --maxw: 1200px;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(0,0,0,.08);
+  --transition: 220ms ease;
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+  --bg: #0b1220;
+  --text: #EAF0F6;
+  --card: #0f172a;
+  --border: #1f2937;
+  --muted: #A9B4C6;
+  --focus: #FF6F3C;
+}
+
+/* High-contrast mode (for accessibility panel) */
+[data-contrast="high"] {
+  --bg: #000;
+  --text: #fff;
+  --card: #000;
+  --border: #fff;
+  --brand-primary: #fff;
+  --brand-secondary: #ff0;
+  --brand-accent: #0ff;
+  --focus: #fff;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans Hebrew", "Rubik", "Alef", Arial, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.6;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--brand-secondary); text-decoration: none; }
+a:focus-visible, button:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+:focus:not(:focus-visible) { outline: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* Containers */
+.container { max-width: var(--maxw); margin-inline: auto; padding: 24px; }
+.grid { display: grid; gap: 20px; }
+
+/* Header */
+header {
+  position: sticky; top: 0; z-index: 1000;
+  background: linear-gradient(0deg, var(--card), var(--card));
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: saturate(1.2) blur(6px);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+.brand img { width: 40px; height: 40px; border-radius: 10px; box-shadow: var(--shadow); }
+nav ul { display: flex; flex-wrap: wrap; gap: 8px 16px; list-style: none; padding: 0; margin: 0; }
+nav a { padding: 10px 12px; border-radius: 999px; font-size: var(--fs-500); }
+nav a:hover { background: var(--border); }
+
+.controls { display: flex; align-items: center; gap: 8px; }
+.switch { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-400); }
+
+/* CTA Button */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 12px 18px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--brand-secondary); color: #000; font-weight: 700; cursor: pointer; transition: transform var(--transition), filter var(--transition);
+}
+.btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
+.btn.outline { background: transparent; color: var(--text); border-color: var(--brand-secondary); }
+
+/* Hero */
+.hero { position: relative; overflow: clip; }
+.hero-inner { display: grid; grid-template-columns: 1.2fr .8fr; gap: 30px; align-items: center; }
+.badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 999px; border: 1px dashed var(--brand-accent); color: var(--brand-accent); background: transparent; font-size: var(--fs-400); }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+.kpi { background: var(--card); border: 1px solid var(--border); padding: 16px; border-radius: var(--radius); text-align: center; box-shadow: var(--shadow); }
+.kpi .num { font-size: var(--fs-800); font-weight: 800; color: var(--brand-primary); }
+
+/* Sections */
+section { padding: 56px 0; }
+section.alt { background: linear-gradient(180deg, rgba(10,37,64,0.03), transparent 30%); }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: var(--fs-900); }
+h2 { font-size: var(--fs-800); }
+p { margin: 0 0 12px; color: var(--muted); }
+
+/* Logo Slider */
+.slider { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); background: var(--card); box-shadow: var(--shadow); }
+.slide-track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; align-items: center; }
+.slide { display: grid; place-items: center; min-height: 220px; padding: 24px; }
+.slide img { max-height: 120px; object-fit: contain; }
+.slider .arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,.4); color: #fff; border: none; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; }
+.slider .prev { inset-inline-start: 10px; }
+.slider .next { inset-inline-end: 10px; }
+
+/* Cards */
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+
+/* Infographics (process) */
+.process { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.step { position: relative; padding: 18px; border: 1px dashed var(--border); border-radius: var(--radius); }
+.step .index { width: 36px; height: 36px; display: grid; place-items: center; background: var(--brand-accent); color: #fff; border-radius: 50%; font-weight: 800; margin-bottom: 10px; }
+
+/* Results chart */
+.chart { width: 100%; height: 240px; display: block; }
+
+/* Testimonials */
+.testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.quote { display: grid; grid-template-rows: auto 1fr auto; gap: 10px; }
+.quote header { display: flex; align-items: center; gap: 12px; border: none; background: transparent; padding: 0; position: relative; inset: unset; }
+.avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--border); overflow: hidden; }
+
+/* FAQ */
+details { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; background: var(--card); }
+details + details { margin-top: 10px; }
+summary { cursor: pointer; font-weight: 700; }
+
+/* Footer */
+footer { background: var(--brand-primary); color: #fff; padding: 28px 0; }
+footer a { color: #fff; text-decoration: underline; }
+
+/* Accessibility control dock */
+.a11y-dock { position: fixed; inset-inline-end: 12px; bottom: 12px; z-index: 1001; display: grid; gap: 8px; }
+.dock-btn { background: var(--brand-primary); color: #fff; border: none; border-radius: 12px; padding: 10px 12px; cursor: pointer; box-shadow: var(--shadow); }
+.dock-panel { display: none; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; width: min(86vw, 360px); box-shadow: var(--shadow); }
+.dock-panel.active { display: block; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; }
+
+/* Utilities */
+.hide-underline a { text-decoration: none; }
+.underline-links a { text-decoration: underline; }
+.center { text-align: center; }
+.muted { color: var(--muted); }
+
+/* Responsive */
+@media (max-width: 900px) { .hero-inner { grid-template-columns: 1fr; } .kpis { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .kpis { grid-template-columns: 1fr; } .slider .arrow { width: 36px; height: 36px; } }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .slider .arrow { transition: none; }
+}
+
+  </style>
+</head>
+<body data-theme="light" data-contrast="normal">
+  <!-- Skip link -->
+  <a class="sr-only" href="#main" id="skip-link">דלג לתוכן הראשי</a>  <!-- Header / Nav -->  <header role="banner">
+    <div class="container nav" aria-label="ראש האתר והניווט">
+      <div class="brand">
+        <img src="images/1.png" alt="הלוגו של יונתן סיימון" width="40" height="40" />
+        <span id="brand-title" data-i18n="brand">יונתן סיימון — מעצב לוגואים</span>
+      </div><nav aria-label="ניווט ראשי">
+    <ul>
+      <li><a href="#portfolio" data-i18n="nav.portfolio">לוגואים</a></li>
+      <li><a href="#about" data-i18n="nav.about">עליי</a></li>
+      <li><a href="#results" data-i18n="nav.results">תוצאות</a></li>
+      <li><a href="#testimonials" data-i18n="nav.testimonials">לקוחות אומרים</a></li>
+      <li><a href="#faq" data-i18n="nav.faq">שאלות נפוצות</a></li>
+    </ul>
+  </nav>
+
+  <div class="controls" aria-label="בקרה">
+    <label class="switch" for="lang-switch">
+      <input id="lang-switch" type="checkbox" aria-label="החלף שפה" />
+      <span id="lang-label">EN</span>
+    </label>
+    <label class="switch" for="theme-switch">
+      <input id="theme-switch" type="checkbox" aria-label="החלף מצב כהה" />
+      <span data-i18n="ui.dark">מצב כהה</span>
+    </label>
+    <a class="btn" id="cta-whatsapp" href="https://wa.me/972553151070?text=%D7%94%D7%99%D7%99%2C%20%D7%9E%D7%A2%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%A2%D7%99%D7%A6%D7%95%D7%91%20%D7%9C%D7%95%D7%92%D7%95" target="_blank" rel="noopener" data-i18n="cta.whatsapp">דברו איתי בווצאפ</a>
+  </div>
+</div>
+
+  </header>  <main id="main">
+    <!-- Hero -->
+    <section class="hero alt" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div>
+          <span class="badge" aria-hidden="true">★ <span data-i18n="hero.badge">מותג שמדבר ברור</span></span>
+          <h1 id="hero-title" data-i18n="hero.title">לוגואים שמתרגמים ערכים לזהות חדה</h1>
+          <p data-i18n="hero.subtitle">אני יוצר לוגואים מקצועיים שמאזנים יצירתיות, יציבות ואלגנטיות—עם תהליך שקוף ודיוק עד הפרט האחרון.</p>
+          <div class="kpis" aria-label="סטטיסטיקות">
+            <div class="kpi" role="group" aria-label="לקוחות מרוצים">
+              <div class="num" data-counter-to="180">0</div>
+              <div class="muted" data-i18n="kpi.clients">+ לקוחות מרוצים</div>
+            </div>
+            <div class="kpi" role="group" aria-label="חוזרים לעבוד">
+              <div class="num" data-counter-to="72">0%</div>
+              <div class="muted" data-i18n="kpi.returning">מהלקוחות חזרו לפרויקט נוסף</div>
+            </div>
+            <div class="kpi" role="group" aria-label="שנות ניסיון">
+              <div class="num" data-counter-to="6">0</div>
+              <div class="muted" data-i18n="kpi.years">שנות ניסיון</div>
+            </div>
+          </div>
+          <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="btn" href="#portfolio" data-i18n="cta.viewWork">ראו עבודות</a>
+            <a class="btn outline" href="#process" data-i18n="cta.process">התהליך</a>
+          </div>
+        </div>
+        <div class="card" aria-label="היילייטים">
+          <h3 style="margin-bottom:8px;" data-i18n="hero.highlights">היילייטים</h3>
+          <ul>
+            <li data-i18n="hero.h1">קונספט מותאם ל-DNA המותג</li>
+            <li data-i18n="hero.h2">מסירות לפרטים קטנים</li>
+            <li data-i18n="hero.h3">קבצים מוכנים לכל פלטפורמה</li>
+          </ul>
+        </div>
+      </div>
+    </section><!-- Portfolio / Logo Slider -->
+<section id="portfolio" aria-labelledby="portfolio-title">
+  <div class="container">
+    <h2 id="portfolio-title" data-i18n="portfolio.title">לוגואים נבחרים</h2>
+    <p data-i18n="portfolio.desc">סלייד המציג כל פעם לוגו אחד. ניתן לעבור ידנית או לאפשר מעבר אוטומטי.</p>
+
+    <div class="slider" role="region" aria-roledescription="קרוסלה" aria-label="קרוסלת לוגואים" aria-live="polite">
+      <div class="slide-track" id="slideTrack">
+        <!-- 10 logos: images/2.png ... images/11.png -->
+        <figure class="slide"><img src="images/2.png" alt="לוגו מספר 1" loading="lazy"></figure>
+        <figure class="slide"><img src="images/3.png" alt="לוגו מספר 2" loading="lazy"></figure>
+        <figure class="slide"><img src="images/4.png" alt="לוגו מספר 3" loading="lazy"></figure>
+        <figure class="slide"><img src="images/5.png" alt="לוגו מספר 4" loading="lazy"></figure>
+        <figure class="slide"><img src="images/6.png" alt="לוגו מספר 5" loading="lazy"></figure>
+        <figure class="slide"><img src="images/7.png" alt="לוגו מספר 6" loading="lazy"></figure>
+        <figure class="slide"><img src="images/8.png" alt="לוגו מספר 7" loading="lazy"></figure>
+        <figure class="slide"><img src="images/9.png" alt="לוגו מספר 8" loading="lazy"></figure>
+        <figure class="slide"><img src="images/10.png" alt="לוגו מספר 9" loading="lazy"></figure>
+        <figure class="slide"><img src="images/11.png" alt="לוגו מספר 10" loading="lazy"></figure>
+      </div>
+      <button class="arrow prev" id="prevBtn" aria-label="לוגו קודם" aria-controls="slideTrack">◀</button>
+      <button class="arrow next" id="nextBtn" aria-label="לוגו הבא" aria-controls="slideTrack">▶</button>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" class="alt" aria-labelledby="about-title">
+  <div class="container grid" style="grid-template-columns: 1.1fr .9fr; align-items: start;">
+    <div>
+      <h2 id="about-title" data-i18n="about.title">עליי</h2>
+      <p data-i18n="about.story1">נעים מאוד, אני יונתן סיימון. המסע שלי בעיצוב התחיל כבר בגיל צעיר כשפירקתי לוגואים של מותגים כדי להבין למה הם עובדים.</p>
+      <p data-i18n="about.story2">הקמתי את הסטודיו מתוך חזון לבנות זהויות מותג נקיות, מדויקות ושמישות. אני משלב מחקר שוק, חשיבה אסטרטגית ואסתטיקה מודרנית.</p>
+      <ul>
+        <li data-i18n="about.point1">עבודה שקופה – תהליך עם אבני דרך ברורות</li>
+        <li data-i18n="about.point2">שילוב צבעים: כחול יציבות, כתום אנרגיה, סגול אלגנטיות</li>
+        <li data-i18n="about.point3">קבצים לכל שימוש: דפוס, דיגיטל, אייקונים ופאבליקון</li>
+      </ul>
+    </div>
+    <aside class="card" aria-label="גלריית עבר">
+      <h3 data-i18n="about.gallery">תמונות מהדרך</h3>
+      <div class="grid" style="grid-template-columns: repeat(3,1fr);">
+        <img src="images/12.png" alt="סקיצה מוקדמת" loading="lazy">
+        <img src="images/13.png" alt="תהליך עבודה" loading="lazy">
+        <img src="images/14.png" alt="ספר סקיצות" loading="lazy">
+      </div>
+      <p class="muted" data-i18n="about.note">* העלה תמונות ישנות, סיפורים ואנקדוטות – ייעודכן בגיטהאב.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- Process (Infographics) -->
+<section id="process" aria-labelledby="process-title">
+  <div class="container">
+    <h2 id="process-title" data-i18n="process.title">איך זה עובד</h2>
+    <div class="process" role="list">
+      <div class="step" role="listitem">
+        <div class="index">1</div>
+        <h3 data-i18n="process.s1.title">הבנת המותג</h3>
+        <p data-i18n="process.s1.text">שאלון קצר ושיחה ממוקדת: קהל יעד, ערכים, בידול ומתחרים.</p>
+      </div>
+      <div class="step" role="listitem">
+        <div class="index">2</div>
+        <h3 data-i18n="process.s2.title">מחקר וכיוונים</h3>
+        <p data-i18n="process.s2.text">אMoodboard, פלטות צבע, טיפוגרפיה וסגנון ויזואלי.</p>
+      </div>
+      <div class="step" role="listitem">
+        <div class="index">3</div>
+        <h3 data-i18n="process.s3.title">סקיצות ובחירה</h3>
+        <p data-i18n="process.s3.text">מספר אופציות חזקות, בחירת כיוון וליטוש מדויק.</p>
+      </div>
+      <div class="step" role="listitem">
+        <div class="index">4</div>
+        <h3 data-i18n="process.s4.title">מסירה וחומרים</h3>
+        <p data-i18n="process.s4.text">קבצים לכל פלטפורמה + ספרון מותג תמציתי.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Results (Stats + Chart) -->
+<section id="results" class="alt" aria-labelledby="results-title">
+  <div class="container">
+    <h2 id="results-title" data-i18n="results.title">תוצאות שמדברות</h2>
+    <div class="grid" style="grid-template-columns: 1fr 1fr;">
+      <div class="card">
+        <h3 data-i18n="results.stats">מספרים</h3>
+        <ul>
+          <li><strong data-i18n="results.r1h">180+</strong> <span data-i18n="results.r1t">לקוחות מרוצים</span></li>
+          <li><strong data-i18n="results.r2h">72%</strong> <span data-i18n="results.r2t">לקוחות חוזרים</span></li>
+          <li><strong data-i18n="results.r3h">48h</strong> <span data-i18n="results.r3t">זמן מענה ממוצע</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 data-i18n="results.graph">גרף הצלחה</h3>
+        <svg class="chart" viewBox="0 0 100 40" role="img" aria-label="גרף עמודות המציג שיפור בפרויקטים לשנה">
+          <title data-i18n="results.graphTitle">פרויקטים בשנה</title>
+          <desc data-i18n="results.graphDesc">2000-2025 עלייה הדרגתית</desc>
+          <!-- axes -->
+          <line x1="5" y1="2" x2="5" y2="38" stroke="currentColor" stroke-width=".5"/>
+          <line x1="5" y1="38" x2="98" y2="38" stroke="currentColor" stroke-width=".5"/>
+          <!-- bars -->
+          <g id="bars" fill="currentColor">
+            <rect x="10" y="30" width="6" height="8" rx="1"></rect>
+            <rect x="20" y="28" width="6" height="10" rx="1"></rect>
+            <rect x="30" y="26" width="6" height="12" rx="1"></rect>
+            <rect x="40" y="22" width="6" height="16" rx="1"></rect>
+            <rect x="50" y="18" width="6" height="20" rx="1"></rect>
+            <rect x="60" y="14" width="6" height="24" rx="1"></rect>
+            <rect x="70" y="10" width="6" height="28" rx="1"></rect>
+            <rect x="80" y="7" width="6" height="31" rx="1"></rect>
+            <rect x="90" y="5" width="6" height="33" rx="1"></rect>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials" aria-labelledby="testimonials-title">
+  <div class="container">
+    <div class="grid" style="grid-template-columns: 1fr auto; align-items: end;">
+      <h2 id="testimonials-title" data-i18n="testimonials.title">לקוחות אומרים</h2>
+      <button class="btn outline" id="sendTestimonial" data-i18n="testimonials.send">שליחת עדות</button>
+    </div>
+
+    <div class="testimonials" aria-live="polite">
+      <article class="card quote" aria-label="עדות לקוח 1">
+        <header>
+          <div class="avatar" aria-hidden="true"><img src="images/15.png" alt="" loading="lazy"></div>
+          <div>
+            <strong>אורית ג.</strong>
+            <div class="muted" data-i18n="testimonials.role1">מנהלת שיווק</div>
+          </div>
+        </header>
+        <p>„יונתן הצליח לפצח את האישיות של המותג שלנו ללוגו חד ומדויק.“</p>
+      </article>
+
+      <article class="card quote" aria-label="עדות לקוח 2">
+        <header>
+          <div class="avatar" aria-hidden="true"><img src="images/16.png" alt="" loading="lazy"></div>
+          <div>
+            <strong>דניאל ש.</strong>
+            <div class="muted" data-i18n="testimonials.role2">מנכ"ל סטארטאפ</div>
+          </div>
+        </header>
+        <p>„תהליך ברור, תוצרים מעולים ותקשורת מצוינת לאורך כל הדרך.“</p>
+      </article>
+
+      <article class="card quote" aria-label="עדות לקוח 3">
+        <header>
+          <div class="avatar" aria-hidden="true"><img src="images/17.png" alt="" loading="lazy"></div>
+          <div>
+            <strong>נעמה ח.</strong>
+            <div class="muted" data-i18n="testimonials.role3">בעלת סטודיו ליוגה</div>
+          </div>
+        </header>
+        <p>„קיבלתי לוגו שמרגיש בדיוק אני — אלגנטי ומזמין.“</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="alt" aria-labelledby="faq-title">
+  <div class="container">
+    <h2 id="faq-title" data-i18n="faq.title">שאלות נפוצות</h2>
+    <details>
+      <summary data-i18n="faq.q1">כמה קונספטים מקבלים בתחילת התהליך?</summary>
+      <div><p data-i18n="faq.a1">בד"כ 2–3 כיוונים חזקים לבחירה, לפי היקף החבילה.</p></div>
+    </details>
+    <details>
+      <summary data-i18n="faq.q2">מה מקבלים בסוף?</summary>
+      <div><p data-i18n="faq.a2">קבצי וקטור, PNG, PDF, גרסאות צבע/מונוכרום ופאבליקון.</p></div>
+    </details>
+    <details>
+      <summary data-i18n="faq.q3">האם יש זכויות שימוש מלאות?</summary>
+      <div><p data-i18n="faq.a3">כן, לאחר התשלום—רישיון מלא לשימוש מסחרי.</p></div>
+    </details>
+  </div>
+</section>
+
+<!-- Contact CTA -->
+<section aria-labelledby="contact-title">
+  <div class="container center">
+    <h2 id="contact-title" data-i18n="contact.title">רוצים לוגו שמרגיש נכון?</h2>
+    <p data-i18n="contact.subtitle">נשוחח קצר, נבין מטרה ונצא לדרך.</p>
+    <p><a class="btn" href="https://wa.me/972553151070?text=%D7%94%D7%99%D7%99%2C%20%D7%A8%D7%95%D7%A6%D7%94%2F%D7%A6%20%D7%9C%D7%95%D7%92%D7%95" target="_blank" rel="noopener" data-i18n="cta.whatsapp">דברו איתי בווצאפ</a></p>
+  </div>
+</section>
+
+  </main>  <!-- Footer (הפוטר הקבוע של הסיימונולושן) -->  <footer role="contentinfo">
+    <div class="container center hide-underline">
+      <p>אתר זה נוצר על ידי <strong>הסיימונולושן | פתרונות דיגיטליים מבית סיימון</strong> 💻</p>
+      <p>רוצים אתר בעצמכם? שלחו הודעה ל־ <a href="https://wa.me/972553151070" target="_blank" rel="noopener">WhatsApp 055‑315‑1070</a></p>
+      <p class="muted">© <span id="year"></span> Jonathan Simon — Logo Designer</p>
+    </div>
+  </footer>  <!-- Accessibility Dock -->  <div class="a11y-dock" dir="ltr">
+    <button class="dock-btn" id="a11yToggle" aria-expanded="false" aria-controls="a11yPanel">♿︎ A11Y</button>
+    <div class="dock-panel" id="a11yPanel" role="dialog" aria-label="אפשרויות נגישות">
+      <div class="row"><span>גודל טקסט</span>
+        <div>
+          <button class="dock-btn" data-font="-1" aria-label="הקטן טקסט">A−</button>
+          <button class="dock-btn" data-font="+1" aria-label="הגדל טקסט">A+</button>
+        </div>
+      </div>
+      <div class="row"><span>קונטרסט גבוה</span>
+        <label class="switch"><input id="contrastSwitch" type="checkbox" aria-label="הפעל קונטרסט גבוה" /> <span>ON</span></label>
+      </div>
+      <div class="row"><span>קו תחתון לקישורים</span>
+        <label class="switch"><input id="underlineSwitch" type="checkbox" aria-label="הדגש קישורים" /> <span>ON</span></label>
+      </div>
+      <div class="row"><span>השהה אנימציות</span>
+        <label class="switch"><input id="pauseAnimSwitch" type="checkbox" aria-label="השהה אנימציות" /> <span>ON</span></label>
+      </div>
+    </div>
+  </div>  <script>
+    // ===== Utilities =====
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+    // Year in footer
+    $('#year').textContent = new Date().getFullYear();
+
+    // ===== Theme switch (Dark/Light) =====
+    const themeSwitch = $('#theme-switch');
+    const rootEl = document.documentElement;
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) document.body.setAttribute('data-theme', savedTheme);
+    themeSwitch.checked = (document.body.getAttribute('data-theme') === 'dark');
+    themeSwitch.addEventListener('change', () => {
+      const theme = themeSwitch.checked ? 'dark' : 'light';
+      document.body.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+    });
+
+    // ===== Language switch (Hebrew/English) =====
+    // Data-i18n strings
+    const i18n = {
+      he: {
+        brand: 'יונתן סיימון — מעצב לוגואים',
+        'nav.portfolio': 'לוגואים', 'nav.about': 'עליי', 'nav.results': 'תוצאות', 'nav.testimonials': 'לקוחות אומרים', 'nav.faq': 'שאלות נפוצות',
+        'ui.dark': 'מצב כהה',
+        'cta.whatsapp': 'דברו איתי בווצאפ',
+        'hero.badge': 'מותג שמדבר ברור', 'hero.title': 'לוגואים שמתרגמים ערכים לזהות חדה', 'hero.subtitle': 'אני יוצר לוגואים מקצועיים שמאזנים יצירתיות, יציבות ואלגנטיות—עם תהליך שקוף ודיוק עד הפרט האחרון.',
+        'hero.highlights':'היילייטים', 'hero.h1':'קונספט מותאם ל-DNA המותג','hero.h2':'מסירות לפרטים קטנים','hero.h3':'קבצים מוכנים לכל פלטפורמה',
+        'kpi.clients': '+ לקוחות מרוצים', 'kpi.returning':'מהלקוחות חזרו לפרויקט נוסף','kpi.years':'שנות ניסיון',
+        'portfolio.title': 'לוגואים נבחרים', 'portfolio.desc': 'סלייד המציג כל פעם לוגו אחד. ניתן לעבור ידנית או לאפשר מעבר אוטומטי.',
+        'about.title':'עליי','about.story1':'נעים מאוד, אני יונתן סיימון. המסע שלי בעיצוב התחיל כבר בגיל צעיר כשפירקתי לוגואים של מותגים כדי להבין למה הם עובדים.','about.story2':'הקמתי את הסטודיו מתוך חזון לבנות זהויות מותג נקיות, מדויקות ושמישות. אני משלב מחקר שוק, חשיבה אסטרטגית ואסתטיקה מודרנית.',
+        'about.point1':'עבודה שקופה – תהליך עם אבני דרך ברורות','about.point2':'שילוב צבעים: כחול יציבות, כתום אנרגיה, סגול אלגנטיות','about.point3':'קבצים לכל שימוש: דפוס, דיגיטל, אייקונים ופאבליקון','about.gallery':'תמונות מהדרך','about.note':'* העלה תמונות ישנות, סיפורים ואנקדוטות – ייעודכן בגיטהאב.',
+        'process.title':'איך זה עובד','process.s1.title':'הבנת המותג','process.s1.text':'שאלון קצר ושיחה ממוקדת: קהל יעד, ערכים, בידול ומתחרים.','process.s2.title':'מחקר וכיוונים','process.s2.text':'Moodboard, פלטות צבע, טיפוגרפיה וסגנון ויזואלי.','process.s3.title':'סקיצות ובחירה','process.s3.text':'מספר אופציות חזקות, בחירת כיוון וליטוש מדויק.','process.s4.title':'מסירה וחומרים','process.s4.text':'קבצים לכל פלטפורמה + ספרון מותג תמציתי.',
+        'results.title':'תוצאות שמדברות','results.stats':'מספרים','results.graph':'גרף הצלחה','results.graphTitle':'פרויקטים בשנה','results.graphDesc':'2000-2025 עלייה הדרגתית',
+        'results.r1t':'לקוחות מרוצים','results.r2t':'לקוחות חוזרים','results.r3t':'זמן מענה ממוצע',
+        'testimonials.title':'לקוחות אומרים','testimonials.send':'שליחת עדות','testimonials.role1':'מנהלת שיווק','testimonials.role2':'מנכ"ל סטארטאפ','testimonials.role3':'בעלת סטודיו ליוגה',
+        'faq.title':'שאלות נפוצות','faq.q1':'כמה קונספטים מקבלים בתחילת התהליך?','faq.a1':'בד"כ 2–3 כיוונים חזקים לבחירה, לפי היקף החבילה.','faq.q2':'מה מקבלים בסוף?','faq.a2':'קבצי וקטור, PNG, PDF, גרסאות צבע/מונוכרום ופאבליקון.','faq.q3':'האם יש זכויות שימוש מלאות?','faq.a3':'כן, לאחר התשלום—רישיון מלא לשימוש מסחרי.',
+        'contact.title':'רוצים לוגו שמרגיש נכון?','contact.subtitle':'נשוחח קצר, נבין מטרה ונצא לדרך.','cta.process':'התהליך','cta.viewWork':'ראו עבודות'
+      },
+      en: {
+        brand: 'Jonathan Simon — Logo Designer',
+        'nav.portfolio': 'Logos', 'nav.about': 'About', 'nav.results': 'Results', 'nav.testimonials': 'Testimonials', 'nav.faq': 'FAQ',
+        'ui.dark': 'Dark mode',
+        'cta.whatsapp': 'Chat on WhatsApp',
+        'hero.badge': 'A brand that speaks clearly', 'hero.title': 'Logos that turn values into a sharp identity', 'hero.subtitle': 'I craft professional logos that balance creativity, stability and elegance—with a transparent process and pixel‑perfect delivery.',
+        'hero.highlights':'Highlights','hero.h1':'Concept tailored to your brand DNA','hero.h2':'Meticulous attention to detail','hero.h3':'Files ready for every platform',
+        'kpi.clients': '+ happy clients', 'kpi.returning':'repeat clients','kpi.years':'years experience',
+        'portfolio.title': 'Selected Logos', 'portfolio.desc': 'A slider showing one logo at a time. Switch manually or let it auto‑play.',
+        'about.title':'About','about.story1':'Hi, I’m Jonathan Simon. My design journey began early, deconstructing famous logos to learn why they work.','about.story2':'I founded the studio to build clean, precise and practical brand identities. I blend research, strategy and modern aesthetics.',
+        'about.point1':'Transparent workflow with clear milestones','about.point2':'Palette synergy: Blue stability, Orange energy, Purple elegance','about.point3':'Assets for print, digital, icons and favicon','about.gallery':'Snapshots from the journey','about.note':'* Upload old photos, stories and anecdotes via GitHub — to be updated.',
+        'process.title':'How it works','process.s1.title':'Brand discovery','process.s1.text':'A short questionnaire and focused call: audience, values, differentiation and competitors.',
+        'process.s2.title':'Research & directions','process.s2.text':'Moodboard, color palettes, typography and visual style.',
+        'process.s3.title':'Sketches & selection','process.s3.text':'Multiple strong options, pick a direction and refine.',
+        'process.s4.title':'Delivery & assets','process.s4.text':'Files for every platform + a concise brand booklet.',
+        'results.title':'Results that speak','results.stats':'Numbers','results.graph':'Success chart','results.graphTitle':'Projects per year','results.graphDesc':'2000–2025 gradual growth',
+        'results.r1t':'happy clients','results.r2t':'repeat clients','results.r3t':'avg response time',
+        'testimonials.title':'Testimonials','testimonials.send':'Send a Testimonial','testimonials.role1':'Marketing Manager','testimonials.role2':'Startup CEO','testimonials.role3':'Yoga Studio Owner',
+        'faq.title':'FAQ','faq.q1':'How many concepts do I get initially?','faq.a1':'Usually 2–3 strong directions, depending on package size.','faq.q2':'What do I get at the end?','faq.a2':'Vector files, PNG, PDF, color/mono variants and a favicon.','faq.q3':'Do I get full usage rights?','faq.a3':'Yes—after payment you receive full commercial rights.',
+        'contact.title':'Want a logo that feels right?','contact.subtitle':'Let’s have a short chat, set goals and start.', 'cta.process':'The Process','cta.viewWork':'View Work'
+      }
+    };
+
+    const langSwitch = $('#lang-switch');
+    const langLabel = $('#lang-label');
+    const savedLang = localStorage.getItem('lang') || 'he';
+    function applyLang(lang){
+      document.documentElement.lang = lang === 'he' ? 'he' : 'en';
+      document.documentElement.dir  = lang === 'he' ? 'rtl' : 'ltr';
+      // Replace text
+      $$('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const str = i18n[lang][key];
+        if (str) el.textContent = str;
+      });
+      // Update CTA href text param language-friendly
+      const wa = $('#cta-whatsapp');
+      wa.href = lang==='he' ? 'https://wa.me/972553151070?text=%D7%94%D7%99%D7%99%2C%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%A2%D7%99%D7%A6%D7%95%D7%91%20%D7%9C%D7%95%D7%92%D7%95' : 'https://wa.me/972553151070?text=Hi%2C%20I%27m%20interested%20in%20logo%20design';
+      langLabel.textContent = lang==='he' ? 'EN' : 'HE';
+      localStorage.setItem('lang', lang);
+    }
+    applyLang(savedLang);
+    langSwitch.checked = savedLang==='en';
+    langSwitch.addEventListener('change', () => applyLang(langSwitch.checked ? 'en' : 'he'));
+
+    // ===== Accessible Logo Slider =====
+    const track = $('#slideTrack');
+    const slides = $$('.slide', track);
+    let index = 0; let autoplay = true; let timer = null;
+    function updateSlider(){
+      track.style.transform = `translateX(${-index * 100}%)`;
+      track.style.transition = 'transform 400ms ease';
+    }
+    function next(){ index = (index + 1) % slides.length; updateSlider(); }
+    function prev(){ index = (index - 1 + slides.length) % slides.length; updateSlider(); }
+    $('#nextBtn').addEventListener('click', () => { autoplay=false; next(); });
+    $('#prevBtn').addEventListener('click', () => { autoplay=false; prev(); });
+
+    // Keyboard support
+    $('.slider').addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { autoplay=false; document.dir==='rtl' ? next() : prev(); }
+      if (e.key === 'ArrowRight'){ autoplay=false; document.dir==='rtl' ? prev() : next(); }
+    });
+
+    // Auto-play
+    function startAuto(){ timer = setInterval(() => { if (autoplay) next(); }, 3500); }
+    function stopAuto(){ clearInterval(timer); }
+    $('.slider').addEventListener('mouseenter', () => { autoplay=false; });
+    $('.slider').addEventListener('mouseleave', () => { autoplay=true; });
+    startAuto();
+
+    // ===== Animated Counters =====
+    const counters = $$('[data-counter-to]');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target; const to = parseInt(el.getAttribute('data-counter-to'), 10); let n=0;
+          const step = Math.max(1, Math.round(to/60));
+          const tick = () => {
+            n += step; if (n >= to) { n = to; } el.textContent = el.textContent.includes('%') ? n+"%" : n;
+            if (n < to) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+          io.unobserve(el);
+        }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(c => io.observe(c));
+
+    // ===== Testimonials: Send button opens WhatsApp with template =====
+    $('#sendTestimonial').addEventListener('click', () => {
+      const lang = localStorage.getItem('lang') || 'he';
+      const txt = lang==='he' ?
+        'שלום, רוצה לשלוח חוות דעת על העבודה עם יונתן: %0Aשם: %0Aתפקיד: %0Aטקסט חופשי:' :
+        'Hi, I\'d like to send a testimonial about working with Jonathan:%0AName:%0ARole:%0AText:';
+      window.open(`https://wa.me/972553151070?text=${txt}`, '_blank', 'noopener');
+    });
+
+    // ===== Accessibility Dock =====
+    const a11yToggle = $('#a11yToggle');
+    const a11yPanel = $('#a11yPanel');
+    a11yToggle.addEventListener('click', () => {
+      const open = a11yPanel.classList.toggle('active');
+      a11yToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    // Font size control (persisted)
+    const baseSize = parseFloat(getComputedStyle(document.body).fontSize);
+    let scale = parseFloat(localStorage.getItem('font-scale') || '1');
+    document.body.style.fontSize = (baseSize * scale) + 'px';
+    $$('#a11yPanel [data-font]').forEach(btn => btn.addEventListener('click', () => {
+      const delta = btn.getAttribute('data-font') === '+1' ? 0.1 : -0.1;
+      scale = Math.min(1.6, Math.max(0.8, parseFloat((scale + delta).toFixed(2))));
+      document.body.style.fontSize = (baseSize * scale) + 'px';
+      localStorage.setItem('font-scale', String(scale));
+    }));
+
+    // High contrast
+    const contrastSwitch = $('#contrastSwitch');
+    const savedContrast = localStorage.getItem('contrast') || 'normal';
+    document.body.setAttribute('data-contrast', savedContrast);
+    contrastSwitch.checked = savedContrast === 'high';
+    contrastSwitch.addEventListener('change', () => {
+      const mode = contrastSwitch.checked ? 'high' : 'normal';
+      document.body.setAttribute('data-contrast', mode);
+      localStorage.setItem('contrast', mode);
+    });
+
+    // Underline links
+    const underlineSwitch = $('#underlineSwitch');
+    const underlinePref = localStorage.getItem('underline') === 'true';
+    underlineSwitch.checked = underlinePref; document.body.classList.toggle('underline-links', underlinePref);
+    underlineSwitch.addEventListener('change', () => {
+      document.body.classList.toggle('underline-links', underlineSwitch.checked);
+      localStorage.setItem('underline', underlineSwitch.checked);
+    });
+
+    // Pause animations: we\'ll simply disable the slider auto-play
+    const pauseAnimSwitch = $('#pauseAnimSwitch');
+    const savedPause = localStorage.getItem('pause-anim') === 'true';
+    pauseAnimSwitch.checked = savedPause; autoplay = !savedPause;
+    pauseAnimSwitch.addEventListener('change', () => {
+      const paused = pauseAnimSwitch.checked; autoplay = !paused; localStorage.setItem('pause-anim', paused);
+    });
+
+    // ===== Extra: improve keyboard order on slider =====
+    $$('.slider button').forEach(btn => btn.setAttribute('tabindex', '0'));
+
+    // Prevent focus trap on header when using skip link
+    $('#skip-link').addEventListener('click', () => {
+      setTimeout(() => { $('#main').setAttribute('tabindex','-1'); $('#main').focus(); }, 0);
+    });
+  </script></body>
+</html>‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎‏‎
